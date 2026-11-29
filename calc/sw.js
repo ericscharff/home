@@ -56,9 +56,29 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") {
+    return;
+  }
+  if (new URL(event.request.url).origin !== self.location.origin) {
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
-    }),
+    caches.open(CACHE_NAME).then((cache) =>
+      cache
+        .match(event.request, { ignoreSearch: true })
+        .then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          return fetch(event.request).catch(() => {
+            if (event.request.mode === "navigate") {
+              return cache
+                .match("./index.html")
+                .then((fallback) => fallback || Response.error());
+            }
+            return Response.error();
+          });
+        }),
+    ),
   );
 });
