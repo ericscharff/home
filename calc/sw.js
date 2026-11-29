@@ -1,4 +1,5 @@
-const CACHE_NAME = "calc-v19";
+const CACHE_PREFIX = "calc";
+const CACHE_NAME = `${CACHE_PREFIX}-v20`;
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -20,12 +21,14 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
+        cacheNames
+          .filter(
+            (cache) => cache.startsWith(CACHE_PREFIX) && cache !== CACHE_NAME,
+          )
+          .map((cache) => {
             console.log("Deleting old cache:", cache);
             return caches.delete(cache);
-          }
-        }),
+          }),
       );
     }),
   );
