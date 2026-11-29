@@ -7,6 +7,7 @@ const ASSETS_TO_CACHE = [
   "./icons/hexagon-192.png",
   "./icons/hexagon-384.png",
   "./icons/hexagon-512.png",
+  "./icons/hexagon-maskable-512.png",
 ];
 
 async function cacheAsset(cache, url) {
