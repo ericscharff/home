@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "calc-";
-const CACHE_NAME = `${CACHE_PREFIX}v21`;
+const CACHE_NAME = `${CACHE_PREFIX}v20`;
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
